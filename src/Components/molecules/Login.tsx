@@ -1,80 +1,81 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import ButtonURL from "../atoms/ButtonURL";
-import Input from "../atoms/Input";
-import { Link } from "react-router-dom";
+
+import { Link, useNavigate} from "react-router-dom";
 import Image from "../atoms/Img";
 import login from "../../image/login.png";
 import Text from "../atoms/Text";
+import { loginUser } from "../../api/userApi.js";
 
-interface FieldsType {
-    type: string;
-  placeholder?: string;
-  isDisabled?: boolean;
-  id: string; 
+interface Props {
+  onUserCreated?: () => void; // Callback para actualizar la tabla
 }
-function Login (){
-      const [form, setForm] = useState({
-    name: "",
-    password: "",
-  });
+interface UserForm {
+  email: string;
+  password: string;
+}
+const UserLogin: React.FC<Props> = ({ onUserCreated }) => {
+  const [formState, setFormState] = useState<UserForm>({
+    email: "",
+    password: ""
+  }); 
+  const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
 
-  const handleChange = (field: string, value: string) => {
-  setForm((prevForm) => ({
-    ...prevForm,
-    [field]: value,
-  }));
+
+const onInputChange = (ev: React.ChangeEvent<HTMLInputElement>) => {
+  const { name, value } = ev.target;
+  setFormState({ ...formState, [name]: value });
 };
 
+ const handleSubmit = async (e: React.FormEvent) => {
+  e.preventDefault();
 
-  const [isButtonClick, setIsButtonClick] = useState(false);
-  const inputRef = useRef<HTMLInputElement>(null);
- useEffect(() => {
-    console.log("Se envió registro formulario");
-    //setIsButtonClick(true);
-  }, [form]);
-  
-const fields: FieldsType[] = [
-        {
-      type: "text",
-      placeholder: "Email",
-      isDisabled: false,
-      id: "name",
-    },
+  if (!formState.email || !formState.password) {
+    alert("Todos los campos son obligatorios");
+    return;
+  }
 
-    {
-      type: "password",
-      placeholder: "Password ",
-      isDisabled: false,
-      id: "password",
-    },
-  ];
+  setLoading(true);
+
+  try {
+    const result = await loginUser(formState.email, formState.password);
+
+    if (result.success) {
+      localStorage.setItem("token", result.token);
+      
+      console.log("Bienvenido", result.user.name);
+
+      navigate("/HomePage"); 
+
+      onUserCreated?.();
+      setFormState({ email: "", password: "" });
+    } else {
+      alert(result.message || "Credenciales inválidas");
+    }
+  } catch (error) {
+    console.error("Error al ingresar:", error);
+    alert("Error interno al iniciar sesión");
+  } finally {
+    setLoading(false);
+  }
+};
 
   return (
-
+    <div>
+    <form onSubmit={handleSubmit} >
     <div className="flex flex-col items-center justify-center gap-4 border-black-100 border-2 p-4 rounded-lg">
-     <Image width={200} src={login} />
-      {fields.map((field) => (
-        <Input
-              key={field.id}
-              inputType={field.type}
-              isDisabled={field.isDisabled}
-              placeholder={field.placeholder}
-              ref={inputRef}
-              onChange={(e) => {
-                console.log("type", e);
-                handleChange(field.id, e.target.value);
-              }}
-              id={field.id}
-        />
-      ))}
-              <input name="email" value={form.email} onChange={handleChange} placeholder="Ingrese su correo" />
-        <input name="password" value={form.password} onChange={handleChange} placeholder="Ingrese password" />
-      <ButtonURL label="Ingresar"/>
-        <Link to="/Register">
-            <Text text="Register User"/>
-        </Link>
+<Image src={login} alt="Login" />
+<input name="email" type="email" placeholder="Email" onChange={onInputChange} />
+<input name="password" type="password" placeholder="Password" onChange={onInputChange} />
+      <ButtonURL  label="Ingresar" type="submit"/>
+    </div>
+    </form>
+          <Link to="/Register">
+        <Text text="Register user" />
+      </Link>
       </div>
   );
 }
 
-export default Login;
+export default UserLogin;
