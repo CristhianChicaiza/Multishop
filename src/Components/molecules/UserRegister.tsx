@@ -44,7 +44,6 @@ const CreateUserForm: React.FC<Props> = ({ onUserCreated }) => {
   }finally {
       setLoading(false);
     }
-
 };
 
   return (

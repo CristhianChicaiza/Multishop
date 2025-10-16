@@ -16,6 +16,7 @@ import Ladies from "../Pages/Categories/Woman";
 import Woman from "../Pages/Categories/Woman";
 import Boys from "../Pages/Categories/Boys";
 import Gentlemen from "../Pages/Categories/Gentlemen";
+import { Navigate } from "react-router-dom";
 
 
 
@@ -29,14 +30,13 @@ export type AppRoute = {
 
 export const appRoutes: AppRoute[] = [
      { path: "/enterlogin", element: <EnterLogin />, role: 'guest' },
-
      { path: "/contact", element: <Contact />, role: 'guest' },
      { path: "/homepage", element: <HomePage />, role: 'guest' },
-     { path: "/Shop", element: <Shop />, role: 'guest' },
+     { path: "/Shop", element: <Shop />, role: 'user' },
      { path: "/shopdetail", element: <ShopDetail />, role: 'guest' },
-     
      { path: "/woman", element: <Woman />, role: 'guest' },
      { path: "/hombres1", element: <Gentlemen />, role: 'guest' },
      { path: "/niños", element: <Boys />, role: 'guest' },
      { path: "/desc", element: <Woman />, role: 'guest' }
 ];
+
