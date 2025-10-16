@@ -73,7 +73,7 @@ function PrincipalPage() {
         </div>
       </div>
     </div>
-    <ButtonC label='HOLA' variant='primary'/>
+
   </div>
 );
 }
