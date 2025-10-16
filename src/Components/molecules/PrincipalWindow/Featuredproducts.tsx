@@ -12,10 +12,10 @@ const FeaturedProduct: React.FC<CharacteristicProps> = ({ textA, textB, textC, a
     return (
 
 
-        <div className='flex items-center p-4'>
+        <div className='flex items-center p-10'>
             <a href="#" className="inline-block group bg-white">
                 <div className='flex items-center hover:bg-yellow-300 gap-2 flex-col'>
-            <img className='w-[150px] h-[150px]' alt={alt} src={src}/>
+            <img className='w-[200px] h-[250px]' alt={alt} src={src}/>
             <div className='flex flex-col items-start justify-center'>
                 <Text text={textA} variant="title" />
                 <Text text={textB} variant="subtitle" />

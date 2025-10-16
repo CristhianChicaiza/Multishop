@@ -78,7 +78,7 @@ const scrollToCurrentIndex = () => {
     <img
       src={Images[currentIndex]}
       alt={`Imagen ${currentIndex}`}
-      className="h-[300px] w-[400px] object-cover rounded"
+      className="h-[600px] w-[1000px] object-cover rounded"
     />
   </div>
         <button onClick={handleNext}>

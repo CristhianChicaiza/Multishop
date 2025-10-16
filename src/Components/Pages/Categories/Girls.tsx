@@ -2,7 +2,7 @@ import Navmenu  from '../../molecules/Menu'
 import PrincipalMenu from '../../molecules/PrincipalMenu'
 import Footer from '../../Organims/Footer'
 
-function Girls() {
+function Woman() {
   return (
     <>
       <div>
@@ -21,4 +21,4 @@ function Girls() {
     </>
   )
 }
-export default Girls;
+export default Woman;
