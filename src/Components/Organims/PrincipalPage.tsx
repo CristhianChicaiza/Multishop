@@ -9,7 +9,7 @@ import Categories4 from "../../image/Categories/Categories4.jpg";
 import Tshirt from '../../image/camiseta.png'
 import Jeans from '../../image/jeans.png'
 import Sweater from '../../image/sweater.png'
-import BaseballCup from '../../image/baseballCup.png'
+import BaseballCup from  '../../image/baseballCup.png'
 
 
 import ProductCategories from "../molecules/PrincipalWindow/Product";

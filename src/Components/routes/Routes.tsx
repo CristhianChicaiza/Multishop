@@ -35,8 +35,9 @@ export const appRoutes: AppRoute[] = [
      { path: "/Shop", element: <Shop />, role: 'user' },
      { path: "/shopdetail", element: <ShopDetail />, role: 'guest' },
      { path: "/woman", element: <Woman />, role: 'guest' },
-     { path: "/hombres1", element: <Gentlemen />, role: 'guest' },
-     { path: "/niños", element: <Boys />, role: 'guest' },
-     { path: "/desc", element: <Woman />, role: 'guest' }
+     { path: "/gentlemen", element: <Gentlemen />, role: 'guest' },
+     { path: "/boys", element: <Boys />, role: 'guest' },
+
+     { path: "/des", element: <Woman />, role: 'guest' }
 ];
 

@@ -1,3 +1,4 @@
+import Feature from '../../molecules/Feature';
 import Navmenu  from '../../molecules/Menu'
 import PrincipalMenu from '../../molecules/PrincipalMenu'
 import Footer from '../../Organims/Footer'
@@ -8,6 +9,8 @@ function Gentlemen() {
       <div>
         <PrincipalMenu/>
        <Navmenu/>
+        <Feature/>
+
             
       </div>
 

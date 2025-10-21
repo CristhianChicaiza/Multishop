@@ -9,6 +9,7 @@ interface Props {
 const CreatePrendaForm: React.FC<Props> = ({ onPrendaCreated }) => {
   const [form, setForm] = useState({
     codigo: "",
+    image: "",
     prenda: "",
     marca: "",
     genero: "",
@@ -32,7 +33,7 @@ const CreatePrendaForm: React.FC<Props> = ({ onPrendaCreated }) => {
     try {
       await createPrenda(payload);
       console.log("Prenda created:", payload);
-      setForm({ codigo:"", prenda: "", marca: "", genero:"", precio: "", cantidad: "" });
+      setForm({ codigo:"", image:"", prenda: "", marca: "", genero:"", precio: "", cantidad: "" });
       
       // 🔹 Actualiza la tabla automáticamente
       onPrendaCreated();
@@ -44,12 +45,13 @@ const CreatePrendaForm: React.FC<Props> = ({ onPrendaCreated }) => {
   return (
     <form onSubmit={handleSubmit}>
       <div className="flex flex-col items-center justify-center gap-4 py-4">
-        <input name="codigo" value={form.codigo} onChange={handleChange} placeholder="Codigo" />
-        <input name="prenda" value={form.prenda} onChange={handleChange} placeholder="Prenda" />
-        <input name="marca" value={form.marca} onChange={handleChange} placeholder="Marca" />
-        <input name="genero" value={form.genero} onChange={handleChange} placeholder="Genero" />
-        <input name="precio" value={form.precio} onChange={handleChange} placeholder="Precio" />
-        <input name="cantidad" value={form.cantidad} onChange={handleChange} placeholder="Cantidad" />
+        <input name="codigo" value={form.codigo} onChange={handleChange} placeholder="Ingrese codigo" />
+        <input name="image" value={form.image} onChange={handleChange} placeholder="Ingrese URL de imagen" />
+        <input name="prenda" value={form.prenda} onChange={handleChange} placeholder="INgrese tipo de prenda" />
+        <input name="marca" value={form.marca} onChange={handleChange} placeholder="Ingrese la marca" />
+        <input name="genero" value={form.genero} onChange={handleChange} placeholder="Ingrese genero" />
+        <input name="precio" value={form.precio} onChange={handleChange} placeholder="Ingrese precio" />
+        <input name="cantidad" value={form.cantidad} onChange={handleChange} placeholder="Ingrese cantidad" />
         <ButtonURL label="Create" type="submit"></ButtonURL>
       </div>
     </form>

@@ -1,0 +1,45 @@
+[1mdiff --git a/src/Components/routes/Routes.tsx b/src/Components/routes/Routes.tsx[m
+[1mindex 853be71..6217081 100644[m
+[1m--- a/src/Components/routes/Routes.tsx[m
+[1m+++ b/src/Components/routes/Routes.tsx[m
+[36m@@ -1,15 +1,22 @@[m
+[32m+[m
+ import type { JSX } from "react";[m
+ import type { Role } from "../../types/auth";[m
+ [m
+ import Shop from "../Pages/Shop";[m
+ import ShopDetail from "../Pages/ShopDetail";[m
+[32m+[m
+[32m+[m
+[32m+[m
+[32m+[m
+[32m+[m
+ import HomePage from "../Pages/HomePage";[m
+ import Contact from "../Pages/Contact";[m
+ import EnterLogin from "../Pages/User/EnterLogin";[m
+[31m-import Ladies from "../Pages/Categories/Ladies";[m
+[31m-import Girls from "../Pages/Categories/Girls";[m
+[32m+[m[32mimport Ladies from "../Pages/Categories/Woman";[m
+[32m+[m[32mimport Woman from "../Pages/Categories/Woman";[m
+ import Boys from "../Pages/Categories/Boys";[m
+ import Gentlemen from "../Pages/Categories/Gentlemen";[m
+[32m+[m[32mimport { Navigate } from "react-router-dom";[m
+ [m
+ [m
+ [m
+[36m@@ -26,10 +33,10 @@[m [mexport const appRoutes: AppRoute[] = [[m
+      { path: "/contact", element: <Contact />, role: 'guest' },[m
+      { path: "/homepage", element: <HomePage />, role: 'guest' },[m
+      { path: "/Shop", element: <Shop />, role: 'user' },[m
+[31m-     { path: "/shopdetail", element: <ShopDetail />, role: 'user' },[m
+[31m-     { path: "/ladies", element: <Ladies />, role: 'guest' },[m
+[31m-     { path: "/gentlemen", element: <Gentlemen />, role: 'guest' },[m
+[31m-     { path: "/boys", element: <Boys />, role: 'guest' },[m
+[31m-     { path: "/girls", element: <Girls />, role: 'guest' }[m
+[32m+[m[32m     { path: "/shopdetail", element: <ShopDetail />, role: 'guest' },[m
+[32m+[m[32m     { path: "/woman", element: <Woman />, role: 'guest' },[m
+[32m+[m[32m     { path: "/hombres1", element: <Gentlemen />, role: 'guest' },[m
+[32m+[m[32m     { path: "/niños", element: <Boys />, role: 'guest' },[m
+[32m+[m[32m     { path: "/desc", element: <Woman />, role: 'guest' }[m
+ ];[m
+ [m

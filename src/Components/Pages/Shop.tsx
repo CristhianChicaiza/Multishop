@@ -17,7 +17,7 @@ function Shop() {
         <Navmenu />
       </div>
       <div>
-        <h1>CRUD de Prendas</h1>
+        <h1>Ingreso y actualizaciòn de prendas de vestir</h1>
         <CreatePrendaForm onPrendaCreated={fetchPrendas} />
         <PrendaList />
       </div>
