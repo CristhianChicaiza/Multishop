@@ -1,16 +1,16 @@
-import Feature from '../../molecules/Feature';
+import FeatureGentlemen from '../../molecules/filters/FeatureGentlemen';
 import Navmenu  from '../../molecules/Menu'
 import PrincipalMenu from '../../molecules/PrincipalMenu'
 import Footer from '../../Organims/Footer'
-
+import Marca from "../../molecules/Marcas"
 function Gentlemen() {
   return (
     <>
       <div>
         <PrincipalMenu/>
        <Navmenu/>
-        <Feature/>
-
+        <FeatureGentlemen/>
+            <Marca/>
             
       </div>
 

@@ -1,22 +1,19 @@
 import Navmenu  from '../../molecules/Menu'
 import PrincipalMenu from '../../molecules/PrincipalMenu'
-//import ProductCategory from '../../molecules/ProductCategory/ProductCategory'
 import Footer from '../../Organims/Footer'
-import ProductCategories from '../../molecules/PrincipalWindow/Product'
-
-//import BaseballCup from '../../image/baseballCup.png'
-
+import FeatureWoman from '../../molecules/filters/FeatureWoman'
+import Marca from "../../molecules/Marcas"
 function WomanPage() {
   return (
     <>
       <div>
         <PrincipalMenu/>
        <Navmenu/>
-            
+       <FeatureWoman/>
+            <Marca/>
       </div>
 
 <br></br>
-<ProductCategories textA={'desde back'} textB={'desde back'} alt='hola' src={""} textC={''}/>
 
 <br></br>
 

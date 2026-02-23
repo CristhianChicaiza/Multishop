@@ -1,5 +1,5 @@
-import { ReactNode, useState, createContext, useContext } from "react";
-
+import {useState, createContext, useContext } from "react";
+import type{ ReactNode } from "react";
 //un tipo de puede poner dentro de una interface
 type Theme = "light" | "dark" | "especial"; // Define the type for the theme
 

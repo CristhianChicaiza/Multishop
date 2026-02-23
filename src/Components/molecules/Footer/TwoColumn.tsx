@@ -8,33 +8,28 @@ function OneColumn() {
                 <ul className="list-disc pl-5 space-y-2">
                 
                 <li>
-                    <a href="#">
-                    <Text text="Productos destacados" />
+                    <a href="/gentlemen">
+                    <Text text="Gentlemen" />
                     </a>
                 </li>
                 <li>
-                    <a href="#">
-                    <Text text="Damas" />
+                    <a href="/womam">
+                    <Text text="Womam" />
                     </a>
                 </li>
                 <li>
-                    <a href="#">
-                    <Text text="Cablleros" />
+                    <a href="/boys">
+                    <Text text="Boys" />
                     </a>
                 </li>
                 <li>
-                    <a href="#">
-                    <Text text="Niños" />
+                    <a href="/girls">
+                    <Text text="Girls" />
                     </a>
                 </li>
                 <li>
-                    <a href="#">
-                    <Text text="Niñas" />
-                    </a>
-                </li>
-                <li>
-                    <a href="#">
-                    <Text text="Descuentos" />
+                    <a href="/discounts">
+                    <Text text="Discount" />
                     </a>
                 </li>
 </ul>

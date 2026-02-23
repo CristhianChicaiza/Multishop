@@ -3,9 +3,10 @@ import React from "react";
 interface NavItemProps {
   label: string;
   href: string;
+  className?: string;
 }
 
-const NavItem: React.FC<NavItemProps> = ({ label, href }) => (
+const NavItem: React.FC<NavItemProps> = ({ label, href, className }) => (
   <li className="whitespace-nowrap">
     <a
       href={href}
